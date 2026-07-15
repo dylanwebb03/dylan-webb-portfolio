@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Other Side — Dylan Webb</title>
+  <meta name="description" content="Personal projects by Dylan Webb — what exists between the briefs.">
+  <meta property="og:title" content="The Other Side — Dylan Webb">
+  <meta property="og:description" content="What exists between the briefs.">
+  <meta property="og:image" content="assets/hero/hero-final.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-monogram">DW</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">
+        <span class="label label-primary">This Dimension</span>
+        <span class="label label-sub">Work</span>
+      </a>
+      <a href="fun.html" class="nav-link active">
+        <span class="label label-primary">The Other Side</span>
+        <span class="label label-sub">Personal Projects</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="label label-primary">The Narrator</span>
+        <span class="label label-sub">About Me</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <p class="page-title" data-reveal>Personal Projects</p>
+    <div id="fun-list"></div>
+  </main>
+
+  <footer class="site-footer">Dylan Webb — Art Director</footer>
+
+  <button class="album-nav-arrow prev" id="album-prev" type="button" aria-label="Previous poster">&#8249;</button>
+  <button class="album-nav-arrow next" id="album-next" type="button" aria-label="Next poster">&#8250;</button>
+
+  <script src="projects.js"></script>
+  <script src="effects.js"></script>
+  <script src="transitions.js"></script>
+  <script src="animations.js"></script>
+  <script src="ui.js"></script>
+  <script>
+    const funList = document.getElementById('fun-list');
+    const project = funProjects[0];
+
+    funList.innerHTML = `
+      <section class="fun-project" data-reveal-group>
+        <h2 class="fun-project-title" data-reveal>${project.title}</h2>
+        <p class="fun-project-desc" data-reveal>${project.description}</p>
+        ${project.tools && project.tools.length ? `<p class="fun-tools" data-reveal>Tools: ${project.tools.join(', ')}</p>` : ''}
+        <div class="album-viewer" data-reveal>
+          <img id="album-image" src="${project.images[0]}" alt="${project.title} poster 1">
+        </div>
+        <div class="album-counter" id="album-counter">01 / ${String(project.images.length).padStart(2, '0')}</div>
+      </section>
+    `;
+
+    window.initReveal();
+
+    let currentIndex = 0;
+    const images = project.images;
+    const imgEl = document.getElementById('album-image');
+    const counterEl = document.getElementById('album-counter');
+    const prevBtn = document.getElementById('album-prev');
+    const nextBtn = document.getElementById('album-next');
+
+    function updateArrows() {
+      prevBtn.classList.toggle('is-disabled', currentIndex === 0);
+      nextBtn.classList.toggle('is-disabled', currentIndex === images.length - 1);
+    }
+
+    function showIndex(index) {
+      if (index < 0 || index >= images.length || index === currentIndex) return;
+      imgEl.classList.add('is-fading');
+      setTimeout(() => {
+        currentIndex = index;
+        imgEl.src = images[currentIndex];
+        imgEl.alt = `${project.title} poster ${currentIndex + 1}`;
+        counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+        imgEl.classList.remove('is-fading');
+        updateArrows();
+      }, 200);
+    }
+
+    prevBtn.addEventListener('click', () => showIndex(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showIndex(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showIndex(currentIndex - 1);
+      if (e.key === 'ArrowRight') showIndex(currentIndex + 1);
+    });
+
+    updateArrows();
+  </script>
+</body>
+</html>

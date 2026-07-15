@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — Dylan Webb</title>
+  <meta name="description" content="Case study by Dylan Webb, Art Director at The Martin Agency.">
+  <meta property="og:title" content="Case Study — Dylan Webb">
+  <meta property="og:image" content="assets/hero/hero-final.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-monogram">DW</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">
+        <span class="label label-primary">This Dimension</span>
+        <span class="label label-sub">Work</span>
+      </a>
+      <a href="fun.html" class="nav-link">
+        <span class="label label-primary">The Other Side</span>
+        <span class="label label-sub">Personal Projects</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="label label-primary">The Narrator</span>
+        <span class="label label-sub">About Me</span>
+      </a>
+    </div>
+  </nav>
+
+  <a href="#" id="prev-arrow" class="case-nav-arrow prev">
+    &larr; Prev
+    <span class="case-nav-preview" id="prev-preview"></span>
+  </a>
+  <a href="#" id="next-arrow" class="case-nav-arrow next">
+    Next &rarr;
+    <span class="case-nav-preview" id="next-preview"></span>
+  </a>
+
+  <main class="page-wrap" id="case-content"></main>
+
+  <footer class="site-footer">Dylan Webb — Art Director</footer>
+
+  <script src="projects.js"></script>
+  <script src="effects.js"></script>
+  <script src="transitions.js"></script>
+  <script src="animations.js"></script>
+  <script src="ui.js"></script>
+  <script>
+    const TEAM_LABELS = {
+      artDirector: 'Art Director',
+      copywriter: 'Copywriter',
+      creativeDirector: 'Creative Director',
+      associateCreativeDirector: 'Associate Creative Director',
+      groupCreativeDirector: 'Group Creative Director'
+    };
+
+    function embedUrlFor(link) {
+      const ytMatch = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      const vimeoMatch = link.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+      return link;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const index = projects.findIndex((p) => p.id === id);
+    const project = index !== -1 ? projects[index] : projects[0];
+    const activeIndex = index !== -1 ? index : 0;
+
+    document.title = `${project.title} — Dylan Webb`;
+    document.querySelector('meta[name="description"]').setAttribute('content', `${project.client}: ${project.title}. ${project.problem}`);
+    document.querySelector('meta[property="og:title"]').setAttribute('content', `${project.client} — ${project.title}`);
+    document.querySelector('meta[property="og:image"]').setAttribute('content', project.thumbnail);
+
+    const prevProject = projects[(activeIndex - 1 + projects.length) % projects.length];
+    const nextProject = projects[(activeIndex + 1) % projects.length];
+    document.getElementById('prev-arrow').href = `case-study.html?id=${prevProject.id}`;
+    document.getElementById('next-arrow').href = `case-study.html?id=${nextProject.id}`;
+    document.getElementById('prev-preview').textContent = `${prevProject.client} — ${prevProject.title}`;
+    document.getElementById('next-preview').textContent = `${nextProject.client} — ${nextProject.title}`;
+
+    const SOUND_ON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>`;
+    const SOUND_OFF_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>`;
+
+    const imagesHtml = project.images.map((src) => `
+      <div class="case-image is-loading" data-reveal>
+        <img src="${src}" alt="${project.client} — ${project.title} case study image" loading="lazy">
+      </div>
+    `).join('');
+
+    const localVideosHtml = (project.videos || []).map((src, i) => `
+      <div class="case-video-wrap" data-reveal>
+        <video id="case-video-${i}" src="${src}" autoplay muted loop playsinline></video>
+        <button class="sound-toggle" type="button" data-video-target="case-video-${i}" aria-label="Toggle sound">${SOUND_OFF_ICON}</button>
+      </div>
+    `).join('');
+
+    const linkedVideosHtml = (project.videoLinks || []).map((link) => `
+      <div class="case-video-wrap" data-reveal>
+        <iframe src="${embedUrlFor(link)}" title="${project.client} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    `).join('');
+
+    const pressHtml = project.press.length ? `
+      <div class="case-section" data-reveal>
+        <div class="case-section-label">Featured Press Coverage</div>
+        <div class="press-list">
+          ${project.press.map((p) => `<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>`).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const hasAwards = project.awards && project.awards.length;
+
+    const awardsTopHtml = hasAwards ? `
+      <div class="case-awards-top" data-reveal>
+        <div class="award-rule"></div>
+        <div class="award-name">${project.awards.join(' &middot; ')}</div>
+      </div>
+    ` : '';
+
+    const teamHtml = Object.keys(project.team).map((key) => {
+      const label = TEAM_LABELS[key] || key;
+      return `<span><strong>${label}:</strong>${project.team[key]}</span>`;
+    }).join('');
+
+    document.getElementById('case-content').innerHTML = `
+      ${awardsTopHtml}
+
+      <div class="case-study-header" data-reveal>
+        <div class="case-client">${project.client}</div>
+        <h1 class="case-title">${project.title}</h1>
+        <div class="case-role">${project.role}</div>
+      </div>
+
+      <hr class="case-rule">
+
+      <div class="case-two-col" data-reveal-group>
+        <div data-reveal>
+          <div class="case-col-label">The Problem</div>
+          <p class="case-col-copy">${project.problem}</p>
+        </div>
+        <div data-reveal>
+          <div class="case-col-label">The Idea</div>
+          <p class="case-col-copy">${project.idea}</p>
+        </div>
+      </div>
+
+      ${localVideosHtml}
+      ${linkedVideosHtml}
+      ${imagesHtml}
+
+      ${pressHtml}
+
+      <div class="team-credits">${teamHtml}</div>
+    `;
+
+    document.querySelectorAll('.sound-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const video = document.getElementById(btn.dataset.videoTarget);
+        if (!video) return;
+        video.muted = !video.muted;
+        btn.innerHTML = video.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+      });
+    });
+
+    document.querySelectorAll('.case-image img').forEach((img) => {
+      const wrap = img.closest('.case-image');
+      function markLoaded() {
+        img.classList.add('is-loaded');
+        wrap.classList.remove('is-loading');
+      }
+      if (img.complete) {
+        markLoaded();
+      } else {
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', markLoaded);
+      }
+    });
+
+    window.initReveal();
+  </script>
+</body>
+</html>

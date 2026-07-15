@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Narrator — Dylan Webb</title>
+  <meta name="description" content="About Dylan Webb, Art Director at The Martin Agency, Austin TX.">
+  <meta property="og:title" content="The Narrator — Dylan Webb">
+  <meta property="og:description" content="A man fluent in the language of culture, exploring as an Art Director.">
+  <meta property="og:image" content="assets/about/dylan-photo.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-monogram">DW</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">
+        <span class="label label-primary">This Dimension</span>
+        <span class="label label-sub">Work</span>
+      </a>
+      <a href="fun.html" class="nav-link">
+        <span class="label label-primary">The Other Side</span>
+        <span class="label label-sub">Personal Projects</span>
+      </a>
+      <a href="about.html" class="nav-link active">
+        <span class="label label-primary">The Narrator</span>
+        <span class="label label-sub">About Me</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="case-file">
+      <div class="case-file-tint"></div>
+
+      <div class="case-file-inner" data-reveal-group data-stagger="200">
+        <div class="case-file-header" data-reveal>
+          <div class="bureau-stamp">THE TWILIGHT ZONE<br>BUREAU OF INVESTIGATION</div>
+          <div class="classified-label">Classified</div>
+          <hr class="classified-rule">
+          <div class="file-meta-row">
+            <span id="file-number">FILE No. TZ-000000</span>
+            <span>DATE UNKNOWN</span>
+          </div>
+        </div>
+
+        <div class="case-file-content">
+          <div class="case-file-photo">
+            <div class="evidence-photo-wrap">
+              <div class="photo-tape top-left"></div>
+              <div class="photo-tape top-right"></div>
+              <div class="photo-tape bottom-left"></div>
+              <div class="photo-tape bottom-right"></div>
+              <img src="assets/about/dylan-photo.jpg" alt="Dylan Webb" class="evidence-photo">
+              <div class="evidence-photo-tint"></div>
+              <div class="confidential-stamp">Confidential</div>
+            </div>
+            <div class="photo-caption">
+              SUBJECT PHOTO<br>
+              WEBB, DYLAN<br>
+              STATUS: ACTIVE
+            </div>
+          </div>
+
+          <section class="case-section" data-reveal>
+            <div class="case-section-label">Subject Identification</div>
+            <div class="case-section-mono">
+              NAME: WEBB, DYLAN<br>
+              OCCUPATION: ART DIRECTOR<br>
+              AGENCY: THE MARTIN AGENCY<br>
+              ORIGIN: OKLAHOMA CITY, OKLAHOMA<br>
+              LAST KNOWN LOCATION: AUSTIN, TEXAS
+            </div>
+          </section>
+
+          <section class="case-section" data-reveal>
+            <div class="case-section-label">Field Notes</div>
+            <div class="case-section-mono">
+              <p>Subject demonstrates fluency in the language of culture. Currently embedded at The Martin Agency where subject crafts ideas of unknown origin and unusual effectiveness.</p>
+              <p>Originated from a dimension in Oklahoma City, Oklahoma. Well traveled. Last confirmed location: Austin, Texas.</p>
+              <p>Known obsessions: genre-bending music, unorthodox sunglasses, obscure corners of the internet nobody thought to look.</p>
+              <p>What subject creates does not stay on a screen. It becomes a moment in time.</p>
+              <p>Recommendation: look closer.</p>
+              <p>You have already entered.</p>
+            </div>
+          </section>
+
+          <section class="case-section" data-reveal>
+            <div class="case-section-label">Employment Record</div>
+            <div class="case-section-mono">
+              <div class="record-line">
+                <span class="record-title">ART DIRECTOR</span>
+                <span class="dots"></span>
+                <span class="record-agency">THE MARTIN AGENCY</span>
+                <span class="dots"></span>
+                <span class="record-loc">AUSTIN, TX &middot; 2022&ndash;PRESENT</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-section" data-reveal>
+            <div class="case-section-label">Contact Protocol</div>
+            <div class="case-section-mono">
+              DIGITAL TRANSMISSION: <a href="mailto:Dylanwebb03@gmail.com">Dylanwebb03@gmail.com</a><br>
+              VOICE CHANNEL: <a href="tel:+14057600290">405.760.0290</a><br>
+              PROFESSIONAL NETWORK: <a href="https://www.linkedin.com/in/dylan-webb-68a510155/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">Dylan Webb — Art Director</footer>
+
+  <script src="effects.js"></script>
+  <script src="transitions.js"></script>
+  <script src="animations.js"></script>
+  <script src="ui.js"></script>
+  <script>
+    const fileNum = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('file-number').textContent = `FILE No. TZ-${fileNum}`;
+  </script>
+</body>
+</html>

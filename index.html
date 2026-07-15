@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dylan Webb — Art Director</title>
+  <meta name="description" content="Dylan Webb is an Art Director at The Martin Agency. Real briefs, unexpected places.">
+  <meta property="og:title" content="Dylan Webb — Art Director">
+  <meta property="og:description" content="Real briefs, unexpected places.">
+  <meta property="og:image" content="assets/hero/hero-final.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-monogram">DW</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">
+        <span class="label label-primary">This Dimension</span>
+        <span class="label label-sub">Work</span>
+      </a>
+      <a href="fun.html" class="nav-link">
+        <span class="label label-primary">The Other Side</span>
+        <span class="label label-sub">Personal Projects</span>
+      </a>
+      <a href="about.html" class="nav-link">
+        <span class="label label-primary">The Narrator</span>
+        <span class="label label-sub">About Me</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <video class="hero-bg" autoplay muted loop playsinline poster="assets/hero/hero-final.jpg">
+      <source src="assets/hero/hero-final.mp4" type="video/mp4">
+      <img src="assets/hero/hero-final.jpg" alt="Dylan Webb, Art Director" class="hero-bg">
+    </video>
+    <button class="scroll-invite" type="button" id="scroll-invite" aria-label="Scroll to work">
+      <span class="scroll-invite-text">Explore the Dimensions</span>
+      <span class="scroll-invite-arrow">&darr;</span>
+    </button>
+  </section>
+
+  <main class="page-wrap home-work-wrap" id="work-section">
+    <p class="page-title" data-reveal>The Work</p>
+    <div class="work-grid" id="project-list" data-reveal-group></div>
+  </main>
+
+  <footer class="site-footer">Dylan Webb — Art Director</footer>
+
+  <script src="projects.js"></script>
+  <script src="effects.js"></script>
+  <script src="transitions.js"></script>
+  <script src="animations.js"></script>
+  <script src="ui.js"></script>
+  <script>
+    const list = document.getElementById('project-list');
+
+    list.innerHTML = projects.map((p) => `
+      <a href="case-study.html?id=${p.id}" class="project-card" data-reveal>
+        <div class="project-thumb-wrap">
+          <img src="${p.thumbnail}" alt="${p.client} — ${p.title}" class="project-thumb" loading="lazy">
+        </div>
+        <div class="project-info">
+          <span class="project-client">${p.client}</span>
+          <h2 class="project-title">${p.title}</h2>
+          <span class="project-enter-link">Enter <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+    `).join('');
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        card.classList.remove('flicker');
+        void card.offsetWidth;
+        card.classList.add('flicker');
+      });
+    });
+
+    window.initReveal();
+
+    document.getElementById('scroll-invite').addEventListener('click', () => {
+      document.getElementById('work-section').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

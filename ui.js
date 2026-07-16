@@ -4,6 +4,7 @@
   beam.className = 'beam-me-up';
   beam.type = 'button';
   beam.textContent = 'Beam Me Up';
+  beam.setAttribute('aria-label', 'Back to top');
   document.body.appendChild(beam);
 
   function updateBeamVisibility() {
@@ -29,7 +30,7 @@
     const hamburger = document.createElement('button');
     hamburger.className = 'nav-hamburger';
     hamburger.type = 'button';
-    hamburger.setAttribute('aria-label', 'Open menu');
+    hamburger.setAttribute('aria-label', 'Open navigation');
     hamburger.innerHTML = '<span></span><span></span><span></span>';
     siteNav.appendChild(hamburger);
 
@@ -39,7 +40,7 @@
     const closeBtn = document.createElement('button');
     closeBtn.className = 'mobile-nav-close';
     closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', 'Close menu');
+    closeBtn.setAttribute('aria-label', 'Close navigation');
     closeBtn.textContent = '×';
     overlay.appendChild(closeBtn);
 

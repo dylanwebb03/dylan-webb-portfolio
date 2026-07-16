@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
   <div class="grain-overlay"></div>
 
   <nav class="site-nav">
-    <a href="index.html" class="nav-monogram">DW</a>
+    <a href="index.html" class="nav-monogram" aria-label="Dylan Webb — Home">DW</a>
     <div class="nav-links">
       <a href="index.html" class="nav-link active">
         <span class="label label-primary">This Dimension</span>
@@ -33,16 +34,16 @@
     </div>
   </nav>
 
-  <a href="#" id="prev-arrow" class="case-nav-arrow prev">
+  <a href="#" id="prev-arrow" class="case-nav-arrow prev" aria-label="Previous project">
     &larr; Prev
     <span class="case-nav-preview" id="prev-preview"></span>
   </a>
-  <a href="#" id="next-arrow" class="case-nav-arrow next">
+  <a href="#" id="next-arrow" class="case-nav-arrow next" aria-label="Next project">
     Next &rarr;
     <span class="case-nav-preview" id="next-preview"></span>
   </a>
 
-  <main class="page-wrap" id="case-content"></main>
+  <main class="page-wrap" id="main-content" role="main"></main>
 
   <footer class="site-footer">Dylan Webb — Art Director</footer>
 
@@ -89,9 +90,9 @@
     const SOUND_ON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>`;
     const SOUND_OFF_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>`;
 
-    const imagesHtml = project.images.map((src) => `
+    const imagesHtml = project.images.map((src, i) => `
       <div class="case-image is-loading" data-reveal>
-        <img src="${src}" alt="${project.client} — ${project.title} case study image" loading="lazy">
+        <img src="${src}" alt="${project.title} campaign image ${i + 1}" loading="lazy">
       </div>
     `).join('');
 
@@ -131,7 +132,7 @@
       return `<span><strong>${label}:</strong>${project.team[key]}</span>`;
     }).join('');
 
-    document.getElementById('case-content').innerHTML = `
+    document.getElementById('main-content').innerHTML = `
       ${awardsTopHtml}
 
       <div class="case-study-header" data-reveal>

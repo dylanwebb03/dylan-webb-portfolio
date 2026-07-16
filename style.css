@@ -3,7 +3,7 @@
 :root {
   --bg: #0a0a0a;
   --text-primary: #ffffff;
-  --text-secondary: #999999;
+  --text-secondary: #aaaaaa;
   --accent: #e8e8e8;
   --rule: #222222;
   --gold: #c9a84c;
@@ -76,6 +76,27 @@ img {
   display: block;
   max-width: 100%;
   will-change: auto;
+}
+
+/* ---------------- Accessibility ---------------- */
+
+.skip-nav {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #ffffff;
+  color: #000000;
+  padding: 8px;
+  z-index: 10000;
+}
+
+.skip-nav:focus {
+  top: 0;
+}
+
+*:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
 }
 
 ul {

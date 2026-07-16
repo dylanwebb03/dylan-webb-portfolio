@@ -14,10 +14,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
   <div class="grain-overlay"></div>
 
   <nav class="site-nav">
-    <a href="index.html" class="nav-monogram">DW</a>
+    <a href="index.html" class="nav-monogram" aria-label="Dylan Webb — Home">DW</a>
     <div class="nav-links">
       <a href="index.html" class="nav-link active">
         <span class="label label-primary">This Dimension</span>
@@ -35,7 +36,7 @@
   </nav>
 
   <section class="hero">
-    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-final.jpg">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-final.jpg" aria-label="Dylan Webb portfolio hero video">
       <source src="assets/hero/hero-final.mp4" type="video/mp4">
       <img src="assets/hero/hero-final.jpg" alt="Dylan Webb, Art Director" class="hero-bg" loading="lazy">
     </video>
@@ -45,7 +46,7 @@
     </button>
   </section>
 
-  <main class="page-wrap home-work-wrap" id="work-section">
+  <main class="page-wrap home-work-wrap" id="main-content" role="main">
     <p class="page-title" data-reveal>The Work</p>
     <div class="work-grid" id="project-list" data-reveal-group></div>
   </main>
@@ -84,7 +85,7 @@
     window.initReveal();
 
     document.getElementById('scroll-invite').addEventListener('click', () => {
-      document.getElementById('work-section').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
     });
   </script>
 </body>

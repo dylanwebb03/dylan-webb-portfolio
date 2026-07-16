@@ -14,10 +14,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
   <div class="grain-overlay"></div>
 
   <nav class="site-nav">
-    <a href="index.html" class="nav-monogram">DW</a>
+    <a href="index.html" class="nav-monogram" aria-label="Dylan Webb — Home">DW</a>
     <div class="nav-links">
       <a href="index.html" class="nav-link">
         <span class="label label-primary">This Dimension</span>
@@ -34,7 +35,7 @@
     </div>
   </nav>
 
-  <main class="page-wrap">
+  <main class="page-wrap" id="main-content" role="main">
     <p class="page-title" data-reveal>Personal Projects</p>
     <div id="fun-list"></div>
   </main>

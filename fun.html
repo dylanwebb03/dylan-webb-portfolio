@@ -9,6 +9,8 @@
   <meta property="og:description" content="What exists between the briefs.">
   <meta property="og:image" content="assets/hero/hero-final.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -57,7 +59,7 @@
         <p class="fun-project-desc" data-reveal>${project.description}</p>
         ${project.tools && project.tools.length ? `<p class="fun-tools" data-reveal>Tools: ${project.tools.join(', ')}</p>` : ''}
         <div class="album-viewer" data-reveal>
-          <img id="album-image" src="${project.images[0]}" alt="${project.title} poster 1">
+          <img id="album-image" src="${project.images[0]}" alt="${project.title} poster 1" loading="lazy">
         </div>
         <div class="album-counter" id="album-counter">01 / ${String(project.images.length).padStart(2, '0')}</div>
       </section>

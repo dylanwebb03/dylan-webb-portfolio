@@ -9,6 +9,8 @@
   <meta property="og:description" content="Real briefs, unexpected places.">
   <meta property="og:image" content="assets/hero/hero-final.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,9 +35,9 @@
   </nav>
 
   <section class="hero">
-    <video class="hero-bg" autoplay muted loop playsinline poster="assets/hero/hero-final.jpg">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-final.jpg">
       <source src="assets/hero/hero-final.mp4" type="video/mp4">
-      <img src="assets/hero/hero-final.jpg" alt="Dylan Webb, Art Director" class="hero-bg">
+      <img src="assets/hero/hero-final.jpg" alt="Dylan Webb, Art Director" class="hero-bg" loading="lazy">
     </video>
     <button class="scroll-invite" type="button" id="scroll-invite" aria-label="Scroll to work">
       <span class="scroll-invite-text">Explore the Dimensions</span>
